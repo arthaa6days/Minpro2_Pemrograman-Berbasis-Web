@@ -1,0 +1,12 @@
+# Database configuration (local)
+koneksi.php
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log

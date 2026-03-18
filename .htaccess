@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# Redirect /arthaa ke index.php?page=admin
+RewriteRule ^arthaa$ index.php?page=admin [L,QSA]
+
+# Redirect akses langsung ke folder views untuk keamanan
+RewriteRule ^views/.*$ - [F,L]
