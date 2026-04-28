@@ -212,7 +212,7 @@
                 </div>
             </div>
 
-            <!-- 2. KELOLA SKILL -->
+            <!-- 2. KELOLA SKILL -->jad
             <div class="col-lg-6 mb-4">
                 <div class="card h-100">
                     <div class="card-header">
@@ -356,7 +356,7 @@
                             <?php foreach($certificates as $c): ?>
                             <div class="col-xl-3 col-lg-4 col-md-6">
                                 <div class="cert-item shadow-sm">
-                                    <img src="assets/<?php echo $c['gambar_sertifikat']; ?>" class="cert-img">
+                                    <img src="<?php echo $c['gambar_sertifikat']; ?>" class="cert-img">
                                     <div class="px-2 pb-2">
                                         <h6 class="fw-bold text-truncate mb-1" title="<?php echo $c['judul_sertifikat']; ?>"><?php echo $c['judul_sertifikat']; ?></h6>
                                         <p class="small text-muted mb-2"><?php echo $c['penerbit']; ?></p>

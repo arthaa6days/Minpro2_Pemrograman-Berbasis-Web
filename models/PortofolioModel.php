@@ -72,14 +72,15 @@ class PortofolioModel {
     }
 
     public function addCertificate($judul, $penerbit, $deskripsi, $gambar) {
-        return mysqli_query($this->db, "INSERT INTO sertifikat (judul_sertifikat, penerbit, deskripsi, gambar_sertifikat) VALUES ('$judul', '$penerbit', '$deskripsi', '$gambar')");
+        $foto = "assets/" . $gambar;
+        return mysqli_query($this->db, "INSERT INTO sertifikat (judul_sertifikat, penerbit, deskripsi, gambar_sertifikat) VALUES ('$judul', '$penerbit', '$deskripsi', '$foto')");
     }
 
     public function deleteCertificate($id) {
         $query = mysqli_query($this->db, "SELECT gambar_sertifikat FROM sertifikat WHERE id = $id");
         $data = mysqli_fetch_assoc($query);
         if ($data) {
-            $path = "assets/" . $data['gambar_sertifikat'];
+            $path = $data['gambar_sertifikat'];
             if (file_exists($path)) unlink($path);
         }
         return mysqli_query($this->db, "DELETE FROM sertifikat WHERE id = $id");

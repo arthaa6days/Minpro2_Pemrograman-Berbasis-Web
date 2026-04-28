@@ -28,7 +28,7 @@ class PortofolioController {
                 'title' => $c['judul_sertifikat'],
                 'issuer' => $c['penerbit'],
                 'description' => $c['deskripsi'],
-                'image' => 'assets/' . $c['gambar_sertifikat']
+                'image' => $c['gambar_sertifikat']
             ];
         }, $certificates);
 

@@ -36,11 +36,14 @@
                     <img src="assets/Logo Portofolio.png" alt="Logo" height="40" class="d-inline-block align-text-top me-2">
                     Portofolio
                 </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
-                        <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
-                        <li class="nav-item"><a class="nav-link px-3" href="#certificates">Certificates</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#home" @click="closeNavbar">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#about" @click="closeNavbar">About</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="#certificates" @click="closeNavbar">Certificates</a></li>
                     </ul>
                 </div>
             </div>
@@ -48,19 +51,20 @@
 
         <!-- Home Section -->
         <section id="home" class="hero-section position-relative overflow-hidden">
-            <div class="container position-relative">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <h5 class="text-primary fw-bold mb-3">Hi, I'm {{ shortName }}</h5>
+            <div class="container position-relative py-5">
+                <div class="row align-items-center flex-column-reverse flex-lg-row">
+                    <div class="col-lg-6 text-center text-lg-start">
+                        <h5 class="text-primary fw-bold mb-3 mt-4 mt-lg-0">Hi, I'm {{ shortName }}</h5>
                         <h1 class="display-3 fw-bold text-dark mb-3">Professional <span class="text-primary">Portfolio.</span></h1>
                         <p class="lead text-dark-emphasis mb-4 fs-4">{{ headline }}</p>
-                        <div class="d-flex gap-3">
+                        <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
                             <a href="#about" class="btn btn-primary btn-lg rounded-pill fw-bold">Learn More</a>
                         </div>
                     </div>
-                    <div class="col-lg-6 text-center mt-5 mt-lg-0">
-                        <div class="profile-container d-inline-block">
-                            <img :src="profileImage" alt="Profile" class="profile-img">
+                    <div class="col-lg-6 text-center">
+                        <div class="profile-container d-inline-block position-relative">
+                            <div class="profile-glow"></div>
+                            <img :src="formatImagePath(profileImage)" alt="Profile" class="profile-img">
                         </div>
                     </div>
                 </div>
@@ -104,7 +108,7 @@
                 <div class="row g-4">
                     <div v-for="cert in certificates" class="col-md-6 col-lg-4">
                         <div class="card h-100 shadow-sm border-0">
-                            <img :src="cert.image" class="card-img-top" :alt="cert.title">
+                            <img :src="formatImagePath(cert.image)" class="card-img-top" :alt="cert.title">
                             <div class="card-body text-center">
                                 <small class="text-primary fw-bold">{{ cert.issuer }}</small>
                                 <h5 class="card-title fw-bold">{{ cert.title }}</h5>
@@ -148,8 +152,22 @@
                     experiences: <?php echo json_encode($pengalaman); ?>,
                     certificates: <?php echo json_encode($sertifikat); ?>
                 }
-            }
-        }).mount('#app')
+            },
+            methods: {
+                    formatImagePath(path) {
+                        if (!path) return 'assets/Profile 2.jpeg';
+                        if (path.startsWith('assets/')) return path;
+                        return 'assets/' + path;
+                    },
+                    closeNavbar() {
+                        const navbarCollapse = document.getElementById('navbarNav');
+                        if (navbarCollapse.classList.contains('show')) {
+                            const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                            bsCollapse.hide();
+                        }
+                    }
+                }
+            }).mount('#app')
 
         // Logika Hide/Show Navbar saat Scroll
         let lastScrollTop = 0;
